@@ -7,6 +7,13 @@ return {
     config = function() require("config.lsp").setup() end,
   },
 
+  -- List of the problems of the whole project
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    opts = { focus = true },
+  },
+
   {
     "mason-org/mason.nvim",
     cmd = { "Mason", "MasonInstall", "MasonUpdate" },

@@ -61,6 +61,16 @@ map("n", "<leader>ma", function() Snacks.picker.marks() end, "Marks")
 map("n", "<leader>ch", function() Snacks.picker.keymaps() end, "Keymaps")
 map("n", "<leader>th", function() require("theme").pick() end, "Themes")
 
+-- Problems
+map("n", "<leader>tt", "<cmd>Trouble diagnostics toggle<CR>", "Problems")
+map(
+  "n",
+  "<leader>tb",
+  "<cmd>Trouble diagnostics toggle filter.buf=0<CR>",
+  "Problems in the buffer"
+)
+map("n", "<leader>tq", "<cmd>Trouble qflist toggle<CR>", "Quickfix list")
+
 -- Format
 map(
   { "n", "x" },

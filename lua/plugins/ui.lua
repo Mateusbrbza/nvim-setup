@@ -161,6 +161,7 @@ return {
         { "<leader>gl", group = "blame" },
         { "<leader>m", group = "marks / markdown" },
         { "<leader>s", group = "symbols" },
+        { "<leader>t", group = "themes / problems" },
         { "<leader>u", group = "toggles" },
         { "<leader>w", group = "workspace / which-key" },
       },

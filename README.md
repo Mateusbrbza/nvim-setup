@@ -70,7 +70,7 @@ Abra o `nvim` e espere: plugins, parsers, servidores LSP e formatadores são ins
 ## 🧩 Plugins
 - **Interface:** snacks.nvim (dashboard, terminais, pickers, notificações), lualine.nvim, bufferline.nvim, which-key.nvim, nvim-web-devicons, nvim-highlight-colors
 - **Navegação:** nvim-tree.lua, vim-tmux-navigator
-- **LSP:** nvim-lspconfig, mason.nvim, mason-tool-installer.nvim
+- **LSP:** nvim-lspconfig, trouble.nvim, mason.nvim, mason-tool-installer.nvim
 - **Autocompletar:** nvim-cmp, LuaSnip, friendly-snippets, nvim-autopairs
 - **Formatação:** conform.nvim
 - **Git:** gitsigns.nvim, lazygit (via snacks.nvim)
@@ -88,6 +88,7 @@ O leader é o espaço. A lista completa abre com `<leader>ch`.
 | `<Tab>` / `<S-Tab>` / `<leader>x` | Próximo / anterior / fechar buffer |
 | `<leader>fm` | Formatar arquivo |
 | `gd` / `gr` / `<leader>ra` | Definição / referências / renomear |
+| `<leader>tt` / `<leader>tb` | Problemas do projeto / do buffer |
 | `<leader>gg` | Lazygit |
 | `]c` / `[c` | Próximo / anterior trecho alterado |
 | `<leader>ghs` / `<leader>ghr` / `<leader>ghp` | Adicionar ao commit / descartar / ver trecho |
