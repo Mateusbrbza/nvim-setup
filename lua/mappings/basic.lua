@@ -9,7 +9,7 @@ M.setup = function()
   map("i", "jk", "<ESC>")
   
   -- File browser
-  vim.keymap.set("n", "<leader>fp", ":Telescope file_browser<CR>")
+  map("n", "<leader>fp", "<cmd>Telescope file_browser<CR>", { desc = "File Browser" })
   
   -- Dashboard
   map("n", "<leader>db", "<cmd>Nvdash<CR>", { desc = "Open Dashboard" })

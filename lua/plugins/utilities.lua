@@ -13,6 +13,11 @@ return {
   },
 
   {
+    "nvim-telescope/telescope.nvim",
+    dependencies = { "nvim-telescope/telescope-file-browser.nvim" },
+  },
+
+  {
     "christoomey/vim-tmux-navigator",
     lazy = false,
   },
