@@ -3,7 +3,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
-      ensure_installed = { "bash", "json", "toml", "ini" },
+      ensure_installed = { "bash", "json", "toml", "ini", "markdown", "markdown_inline" },
       highlight = { enable = true },
       fold = { enable = true }, -- Enable treesitter-based folding
     },
