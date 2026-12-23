@@ -184,6 +184,8 @@ M.highlights = function()
     DiffDelete = { fg = c.red, bg = tint(c.red) },
     DiffText = { fg = c.white, bg = c.black2 },
 
+    GitSignsCurrentLineBlame = { link = "Comment" },
+
     -- Completion menu
     CmpItemAbbr = { fg = c.white },
     CmpItemAbbrMatch = { fg = c.blue, bold = true },

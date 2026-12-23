@@ -73,7 +73,7 @@ Abra o `nvim` e espere: plugins, parsers, servidores LSP e formatadores são ins
 - **LSP:** nvim-lspconfig, mason.nvim, mason-tool-installer.nvim
 - **Autocompletar:** nvim-cmp, LuaSnip, friendly-snippets, nvim-autopairs
 - **Formatação:** conform.nvim
-- **Git:** gitsigns.nvim, git-blame.nvim, lazygit (via snacks.nvim)
+- **Git:** gitsigns.nvim, lazygit (via snacks.nvim)
 - **Sintaxe:** nvim-treesitter, nvim-ts-autotag
 - **Markdown:** render-markdown.nvim
 

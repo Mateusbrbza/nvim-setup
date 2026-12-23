@@ -3,6 +3,7 @@ local map = function(mode, lhs, rhs, desc, opts)
   vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { desc = desc }, opts or {}))
 end
 
+local blame = require "util.blame"
 local terminal = require "util.terminal"
 
 -- General
@@ -78,14 +79,29 @@ map("n", "<leader>gd", function() Snacks.picker.git_diff() end, "Git diff (hunks
 map("n", "<leader>gf", function() Snacks.picker.git_log_file() end, "Git log of the file")
 map({ "n", "x" }, "<leader>gB", function() Snacks.gitbrowse() end, "Open on GitHub")
 map("n", "<leader>gg", function() Snacks.lazygit() end, "Lazygit")
-map("n", "<leader>glt", "<cmd>GitBlameToggle<CR>", "Blame: toggle")
-map("n", "<leader>gle", "<cmd>GitBlameEnable<CR>", "Blame: enable")
-map("n", "<leader>gld", "<cmd>GitBlameDisable<CR>", "Blame: disable")
-map("n", "<leader>glc", "<cmd>GitBlameCopySHA<CR>", "Blame: copy SHA")
-map("n", "<leader>glu", "<cmd>GitBlameOpenCommitURL<CR>", "Blame: open commit URL")
-map("n", "<leader>glf", "<cmd>GitBlameOpenFileURL<CR>", "Blame: open file URL")
-map("n", "<leader>glF", "<cmd>GitBlameCopyFileURL<CR>", "Blame: copy file URL")
-map("n", "<leader>glU", "<cmd>GitBlameCopyCommitURL<CR>", "Blame: copy commit URL")
+map(
+  "n",
+  "<leader>glt",
+  function() require("gitsigns").toggle_current_line_blame() end,
+  "Blame: toggle"
+)
+map(
+  "n",
+  "<leader>gle",
+  function() require("gitsigns").toggle_current_line_blame(true) end,
+  "Blame: enable"
+)
+map(
+  "n",
+  "<leader>gld",
+  function() require("gitsigns").toggle_current_line_blame(false) end,
+  "Blame: disable"
+)
+map("n", "<leader>glc", blame.copy_sha, "Blame: copy SHA")
+map("n", "<leader>glu", blame.open_commit, "Blame: open commit URL")
+map("n", "<leader>glf", blame.open_file, "Blame: open file URL")
+map("n", "<leader>glF", blame.copy_file_url, "Blame: copy file URL")
+map("n", "<leader>glU", blame.copy_commit_url, "Blame: copy commit URL")
 
 -- Terminal
 map("t", "<C-x>", "<C-\\><C-n>", "Leave terminal mode")

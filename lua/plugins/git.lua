@@ -8,18 +8,11 @@ return {
         delete = { text = "\u{f0375}" },
         changedelete = { text = "\u{f1556}" },
       },
+      current_line_blame = true,
+      current_line_blame_opts = { delay = 250 },
+      current_line_blame_formatter = "  <author> • <author_time:%R> • <summary>",
+      current_line_blame_formatter_nc = "  Not Committed Yet",
       on_attach = function(buf) require("config.keymaps").hunks(buf) end,
-    },
-  },
-
-  {
-    "f-person/git-blame.nvim",
-    event = "VeryLazy",
-    opts = {
-      -- Placeholders: <author>, <committer>, <date>, <committer-date>, <summary>, <sha>
-      message_template = " <author> • <date> • <summary>",
-      message_when_not_committed = " Not Committed Yet",
-      date_format = "%r", -- Relative, e.g. 3 days ago
     },
   },
 }
