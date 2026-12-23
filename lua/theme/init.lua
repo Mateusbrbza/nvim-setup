@@ -193,18 +193,6 @@ M.highlights = function()
     CmpDocBorder = { fg = c.grey_fg },
     CmpSel = { link = "PmenuSel" },
 
-    -- Telescope
-    TelescopeNormal = { bg = "NONE" },
-    TelescopeBorder = { fg = c.one_bg3 },
-    TelescopePromptNormal = { bg = "NONE" },
-    TelescopePromptBorder = { fg = c.one_bg3 },
-    TelescopePromptPrefix = { fg = c.red, bg = "NONE" },
-    TelescopePromptTitle = { fg = c.black, bg = c.red },
-    TelescopeResultsTitle = { fg = c.black, bg = c.green },
-    TelescopePreviewTitle = { fg = c.black, bg = c.blue },
-    TelescopeSelection = { fg = c.white, bg = c.black2 },
-    TelescopeMatching = { fg = c.blue, bg = c.one_bg },
-
     -- File tree
     NvimTreeNormal = { bg = c.darker_black },
     NvimTreeNormalNC = { bg = c.darker_black },
@@ -241,7 +229,13 @@ M.highlights = function()
     SnacksDashboardFooter = { fg = c.red },
     SnacksDashboardSpecial = { fg = c.red },
     SnacksPickerDir = { fg = c.light_grey },
-    SnacksPickerMatch = { fg = c.blue, bold = true },
+    SnacksPickerMatch = { fg = c.blue, bg = c.one_bg },
+    SnacksPicker = { bg = "NONE" },
+    SnacksPickerBorder = { fg = c.one_bg3 },
+    SnacksPickerPrompt = { fg = c.red },
+    SnacksPickerTitle = { fg = c.black, bg = c.red },
+    SnacksPickerPreviewTitle = { fg = c.black, bg = c.blue },
+    SnacksPickerListCursorLine = { bg = c.black2 },
 
     -- lazy.nvim and mason.nvim
     LazyH1 = { fg = c.black, bg = c.green },

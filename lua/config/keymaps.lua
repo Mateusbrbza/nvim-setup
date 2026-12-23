@@ -43,21 +43,21 @@ map("n", "<C-n>", "<cmd>NvimTreeToggle<CR>", "Toggle file tree")
 map("n", "<leader>e", "<cmd>NvimTreeFocus<CR>", "Focus file tree")
 
 -- Find
-map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", "Find files")
+map("n", "<leader>ff", function() Snacks.picker.files() end, "Find files")
 map(
   "n",
   "<leader>fa",
-  "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>",
+  function() Snacks.picker.files { hidden = true, ignored = true, follow = true } end,
   "Find all files"
 )
-map("n", "<leader>fw", "<cmd>Telescope live_grep<CR>", "Find word")
-map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", "Find buffers")
-map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", "Recent files")
-map("n", "<leader>fz", "<cmd>Telescope current_buffer_fuzzy_find<CR>", "Find in buffer")
-map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", "Help pages")
-map("n", "<leader>fp", "<cmd>Telescope file_browser<CR>", "File browser")
-map("n", "<leader>ma", "<cmd>Telescope marks<CR>", "Marks")
-map("n", "<leader>ch", "<cmd>Telescope keymaps<CR>", "Keymaps")
+map("n", "<leader>fw", function() Snacks.picker.grep() end, "Find word")
+map("n", "<leader>fb", function() Snacks.picker.buffers() end, "Find buffers")
+map("n", "<leader>fo", function() Snacks.picker.recent() end, "Recent files")
+map("n", "<leader>fz", function() Snacks.picker.lines() end, "Find in buffer")
+map("n", "<leader>fh", function() Snacks.picker.help() end, "Help pages")
+map("n", "<leader>fp", function() Snacks.picker.explorer() end, "File browser")
+map("n", "<leader>ma", function() Snacks.picker.marks() end, "Marks")
+map("n", "<leader>ch", function() Snacks.picker.keymaps() end, "Keymaps")
 map("n", "<leader>th", function() require("theme").pick() end, "Themes")
 
 -- Format
@@ -69,8 +69,8 @@ map(
 )
 
 -- Git
-map("n", "<leader>cm", "<cmd>Telescope git_commits<CR>", "Git commits")
-map("n", "<leader>gt", "<cmd>Telescope git_status<CR>", "Git status (Telescope)")
+map("n", "<leader>cm", function() Snacks.picker.git_log() end, "Git commits")
+map("n", "<leader>gt", function() Snacks.picker.git_status() end, "Git status")
 map("n", "<leader>gb", function() Snacks.picker.git_branches() end, "Git branches")
 map("n", "<leader>gs", function() Snacks.picker.git_status() end, "Git status")
 map("n", "<leader>gS", function() Snacks.picker.git_stash() end, "Git stash")

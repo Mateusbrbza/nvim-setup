@@ -69,7 +69,7 @@ Abra o `nvim` e espere: plugins, parsers, servidores LSP e formatadores são ins
 
 ## 🧩 Plugins
 - **Interface:** snacks.nvim (dashboard, terminais, pickers, notificações), lualine.nvim, bufferline.nvim, which-key.nvim, nvim-web-devicons, nvim-highlight-colors
-- **Navegação:** telescope.nvim, telescope-file-browser.nvim, nvim-tree.lua, vim-tmux-navigator
+- **Navegação:** nvim-tree.lua, vim-tmux-navigator
 - **LSP:** nvim-lspconfig, mason.nvim, mason-tool-installer.nvim
 - **Autocompletar:** nvim-cmp, LuaSnip, friendly-snippets, nvim-autopairs
 - **Formatação:** conform.nvim

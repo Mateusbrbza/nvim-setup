@@ -11,6 +11,18 @@ return {
       git = { enabled = true },
       indent = { enabled = true, animate = { enabled = false } },
       input = { enabled = true },
+      picker = {
+        enabled = true,
+        prompt = " " .. icons.search .. "  ",
+        sources = {
+          -- A floating window, since the sidebar is nvim-tree
+          explorer = {
+            auto_close = true,
+            jump = { close = true },
+            layout = { preset = "default", preview = true },
+          },
+        },
+      },
       notifier = { enabled = true, timeout = 5000 },
       quickfile = { enabled = true },
       scope = { enabled = true },
@@ -35,25 +47,25 @@ return {
               icon = icons.search,
               key = "f",
               desc = "Find File",
-              action = ":Telescope find_files",
+              action = ":lua Snacks.picker.files()",
             },
             {
               icon = "\u{f1da}",
               key = "o",
               desc = "Recent Files",
-              action = ":Telescope oldfiles",
+              action = ":lua Snacks.picker.recent()",
             },
             {
               icon = "\u{f022d}",
               key = "w",
               desc = "Find Word",
-              action = ":Telescope live_grep",
+              action = ":lua Snacks.picker.grep()",
             },
             {
               icon = "\u{f11c}",
               key = "k",
               desc = "Keymaps",
-              action = ":Telescope keymaps",
+              action = ":lua Snacks.picker.keymaps()",
             },
             { icon = "\u{f04b2}", key = "l", desc = "Plugins", action = ":Lazy" },
             { icon = "\u{f0206}", key = "q", desc = "Quit", action = ":qa" },

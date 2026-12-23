@@ -92,7 +92,7 @@ return {
       },
       {
         "windwp/nvim-autopairs",
-        opts = { fast_wrap = {}, disable_filetype = { "TelescopePrompt", "vim" } },
+        opts = { fast_wrap = {}, disable_filetype = { "snacks_picker_input", "vim" } },
       },
     },
     opts = options,
