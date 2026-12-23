@@ -31,7 +31,6 @@ lua/
 │   └── ...
 ├── mappings/               # ⌨️ Mappings organizados por categoria
 │   ├── basic.lua           # 🏠 Mappings básicos
-│   ├── ai.lua              # 🤖 Mappings de IA
 │   ├── folding.lua         # 📁 Mappings de folding
 │   ├── git.lua             # 🌿 Mappings de Git
 │   ├── lsp.lua             # 🧠 Mappings de LSP
@@ -39,7 +38,6 @@ lua/
 │   └── ui.lua              # 🎨 Mappings de UI
 └── plugins/                # 📦 Plugins organizados por categoria
     ├── init.lua            # 📋 Importa todos os plugins
-    ├── ai.lua              # 🤖 Plugins de IA
     ├── development.lua     # 💻 Plugins de desenvolvimento
     ├── markdown.lua        # 📖 Leitura de markdown
     ├── treesitter.lua      # 🌳 Plugins de syntax highlighting
@@ -54,7 +52,7 @@ lua/
 - **HTML/CSS** - Suporte completo com TailwindCSS
 - **JSON, TOML, INI** - Syntax highlighting
 
-### 🤖 **Autocompletar**
+### ✨ **Autocompletar**
 - **LSP** - IntelliSense para todas as linguagens
 - **Snippets** - Snippets automáticos
 

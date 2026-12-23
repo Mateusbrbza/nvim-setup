@@ -16,7 +16,7 @@ lua/
 ├── chadrc.lua      # NvChad: tema, base46, statusline e dashboard
 ├── utils.lua       # Funções auxiliares
 ├── mappings.lua    # Importa cada módulo de mappings/ e chama o setup() dele
-├── mappings/       # Atalhos por categoria: basic, ai, folding, git, lsp, utilities, ui
+├── mappings/       # Atalhos por categoria: basic, folding, git, lsp, utilities, ui
 ├── plugins/        # Specs do lazy.nvim por categoria, importadas em plugins/init.lua
 └── configs/        # Opções e setup dos plugins, separados das specs
     └── lsp/        # Um arquivo por servidor LSP
@@ -47,6 +47,8 @@ de diferença, vale o código.
   encontrados fora do pedido devem ser relatados, não corrigidos por conta própria.
 - Antes de criar um atalho, confira se ele já existe em `lua/mappings/`, nas specs de
   `lua/plugins/` e nos atalhos do NvChad.
+- Não adicione nem sugira plugins ou atalhos de IA no Neovim. IA é usada só fora dele,
+  pelo terminal.
 - Antes de sugerir um plugin, veja se o snacks.nvim ou o NvChad já resolvem.
 - Não atualize os outros plugins (`:Lazy update` ou `:Lazy sync`) sem eu pedir. Ao instalar
   um plugin, use `:Lazy install` e inclua o `lazy-lock.json` no commit.
