@@ -8,6 +8,7 @@ return {
         delete = { text = "\u{f0375}" },
         changedelete = { text = "\u{f1556}" },
       },
+      on_attach = function(buf) require("config.keymaps").hunks(buf) end,
     },
   },
 

@@ -129,3 +129,40 @@ map("n", "<leader>md", function()
   end
   vim.cmd "RenderMarkdown buf_toggle"
 end, "Toggle Markdown view")
+
+local M = {}
+
+-- Git hunks, set by gitsigns on the buffers of a repository
+M.hunks = function(buf)
+  local gitsigns = require "gitsigns"
+  local function hunk(mode, lhs, rhs, desc) map(mode, lhs, rhs, desc, { buffer = buf }) end
+
+  -- Keep the native ]c and [c in diff mode
+  local function jump(key, direction)
+    return function()
+      if vim.wo.diff then
+        vim.cmd.normal { key, bang = true }
+      else
+        gitsigns.nav_hunk(direction)
+      end
+    end
+  end
+  local function selection() return { vim.fn.line ".", vim.fn.line "v" } end
+
+  hunk("n", "]c", jump("]c", "next"), "Next hunk")
+  hunk("n", "[c", jump("[c", "prev"), "Previous hunk")
+  hunk("n", "<leader>ghs", gitsigns.stage_hunk, "Stage or unstage hunk")
+  hunk("n", "<leader>ghr", gitsigns.reset_hunk, "Discard hunk")
+  hunk("x", "<leader>ghs", function() gitsigns.stage_hunk(selection()) end, "Stage lines")
+  hunk(
+    "x",
+    "<leader>ghr",
+    function() gitsigns.reset_hunk(selection()) end,
+    "Discard lines"
+  )
+  hunk("n", "<leader>ghS", gitsigns.stage_buffer, "Stage file")
+  hunk("n", "<leader>ghp", gitsigns.preview_hunk, "Preview hunk")
+  hunk("n", "<leader>ghd", gitsigns.diffthis, "Diff of the file")
+end
+
+return M

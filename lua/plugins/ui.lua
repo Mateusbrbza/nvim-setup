@@ -157,6 +157,7 @@ return {
         { "<leader>c", group = "code / commits" },
         { "<leader>f", group = "find / format" },
         { "<leader>g", group = "git" },
+        { "<leader>gh", group = "hunks" },
         { "<leader>gl", group = "blame" },
         { "<leader>m", group = "marks / markdown" },
         { "<leader>s", group = "symbols" },

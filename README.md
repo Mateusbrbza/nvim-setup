@@ -89,6 +89,8 @@ O leader é o espaço. A lista completa abre com `<leader>ch`.
 | `<leader>fm` | Formatar arquivo |
 | `gd` / `gr` / `<leader>ra` | Definição / referências / renomear |
 | `<leader>gg` | Lazygit |
+| `]c` / `[c` | Próximo / anterior trecho alterado |
+| `<leader>ghs` / `<leader>ghr` / `<leader>ghp` | Adicionar ao commit / descartar / ver trecho |
 | `<A-h>` / `<A-v>` / `<A-i>` | Terminal horizontal / vertical / flutuante |
 | `<leader>md` | Ler markdown |
 
