@@ -31,7 +31,7 @@ lua/
 │   └── ...
 ├── mappings/               # ⌨️ Mappings organizados por categoria
 │   ├── basic.lua           # 🏠 Mappings básicos
-│   ├── ai.lua              # 🤖 Mappings de IA/Copilot
+│   ├── ai.lua              # 🤖 Mappings de IA
 │   ├── folding.lua         # 📁 Mappings de folding
 │   ├── git.lua             # 🌿 Mappings de Git
 │   ├── lsp.lua             # 🧠 Mappings de LSP
@@ -54,8 +54,7 @@ lua/
 - **HTML/CSS** - Suporte completo com TailwindCSS
 - **JSON, TOML, INI** - Syntax highlighting
 
-### 🤖 **IA e Autocompletar**
-- **GitHub Copilot** - Autocompletar inteligente
+### 🤖 **Autocompletar**
 - **LSP** - IntelliSense para todas as linguagens
 - **Snippets** - Snippets automáticos
 
@@ -123,9 +122,6 @@ return {
 3. Defina a função `setup()`
 
 ## 📦 Plugins Incluídos
-
-### 🤖 **AI & Autocomplete**
-- **github/copilot.vim** - GitHub Copilot
 
 ### 💻 **Development**
 - **neovim/nvim-lspconfig** - LSP
