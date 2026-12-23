@@ -1,0 +1,57 @@
+-- Nerd Font glyphs, written as code points so they survive any editor
+return {
+  vim = "\u{e7c5}",
+  file = "\u{f021a}",
+  folder = "\u{f024b}",
+  branch = "\u{e725}",
+  gears = "\u{f085}",
+  lines = "\u{e612}",
+  search = "\u{f002}",
+  color = "\u{f14fb}",
+
+  diagnostics = {
+    error = "\u{f0159}",
+    warn = "\u{f071}",
+    info = "\u{f02fc}",
+    hint = "\u{f0335}",
+  },
+
+  git = { added = "\u{f457}", modified = "\u{f459}", removed = "\u{f458}" },
+
+  tree = {
+    folder = "\u{f07b}",
+    folder_open = "\u{f07c}",
+    folder_empty = "\u{f114}",
+    folder_empty_open = "\u{f115}",
+    symlink = "\u{f482}",
+    unmerged = "\u{e727}",
+  },
+
+  kinds = {
+    Class = "\u{f0831}",
+    Color = "\u{f14fb}",
+    Constant = "\u{f03ff}",
+    Constructor = "\u{f425}",
+    Enum = "\u{f15d}",
+    EnumMember = "\u{f15d}",
+    Event = "\u{f0e7}",
+    Field = "\u{f0722}",
+    File = "\u{f021a}",
+    Folder = "\u{f024b}",
+    Function = "\u{f01a7}",
+    Interface = "\u{f0e8}",
+    Keyword = "\u{f030b}",
+    Method = "\u{f01a7}",
+    Module = "\u{f487}",
+    Operator = "\u{f0195}",
+    Property = "\u{f0722}",
+    Reference = "\u{f0207}",
+    Snippet = "\u{f121}",
+    Struct = "\u{f0645}",
+    Text = "\u{f027f}",
+    TypeParameter = "\u{f0284}",
+    Unit = "\u{f046d}",
+    Value = "\u{f03a0}",
+    Variable = "\u{f002b}",
+  },
+}

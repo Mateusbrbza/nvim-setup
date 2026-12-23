@@ -1,0 +1,131 @@
+-- Global keymaps. LSP keymaps that need a server live in config/lsp.lua
+local map = function(mode, lhs, rhs, desc, opts)
+  vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { desc = desc }, opts or {}))
+end
+
+local terminal = require "util.terminal"
+
+-- General
+map("n", ";", ":", "Command mode")
+map("i", "jk", "<Esc>", "Leave insert mode")
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", "Clear search highlight")
+map("n", "<C-s>", "<cmd>w<CR>", "Save file")
+map("n", "<C-c>", "<cmd>%y+<CR>", "Copy whole file")
+map("n", "<leader>n", "<cmd>set number!<CR>", "Toggle line number")
+map("n", "<leader>rn", "<cmd>set relativenumber!<CR>", "Toggle relative number")
+map("n", "<leader>/", "gcc", "Toggle comment", { remap = true })
+map("x", "<leader>/", "gc", "Toggle comment", { remap = true })
+map("n", "<leader>z", "za", "Toggle fold")
+map("n", "<leader>cR", function() Snacks.rename.rename_file() end, "Rename file")
+
+-- Cursor movement in insert mode
+map("i", "<C-b>", "<Esc>^i", "Beginning of line")
+map("i", "<C-e>", "<End>", "End of line")
+map("i", "<C-h>", "<Left>", "Move left")
+map("i", "<C-l>", "<Right>", "Move right")
+map("i", "<C-j>", "<Down>", "Move down")
+map("i", "<C-k>", "<Up>", "Move up")
+
+-- Windows and tmux panes
+map({ "n", "t" }, "<C-h>", "<cmd>TmuxNavigateLeft<CR>", "Window left")
+map({ "n", "t" }, "<C-j>", "<cmd>TmuxNavigateDown<CR>", "Window down")
+map({ "n", "t" }, "<C-k>", "<cmd>TmuxNavigateUp<CR>", "Window up")
+map({ "n", "t" }, "<C-l>", "<cmd>TmuxNavigateRight<CR>", "Window right")
+
+-- Buffers
+map("n", "<leader>b", "<cmd>enew<CR>", "New buffer")
+map("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", "Next buffer")
+map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", "Previous buffer")
+map("n", "<leader>x", function() Snacks.bufdelete() end, "Close buffer")
+
+-- File tree
+map("n", "<C-n>", "<cmd>NvimTreeToggle<CR>", "Toggle file tree")
+map("n", "<leader>e", "<cmd>NvimTreeFocus<CR>", "Focus file tree")
+
+-- Find
+map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", "Find files")
+map(
+  "n",
+  "<leader>fa",
+  "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>",
+  "Find all files"
+)
+map("n", "<leader>fw", "<cmd>Telescope live_grep<CR>", "Find word")
+map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", "Find buffers")
+map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", "Recent files")
+map("n", "<leader>fz", "<cmd>Telescope current_buffer_fuzzy_find<CR>", "Find in buffer")
+map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", "Help pages")
+map("n", "<leader>fp", "<cmd>Telescope file_browser<CR>", "File browser")
+map("n", "<leader>ma", "<cmd>Telescope marks<CR>", "Marks")
+map("n", "<leader>ch", "<cmd>Telescope keymaps<CR>", "Keymaps")
+map("n", "<leader>th", "<cmd>Telescope colorscheme enable_preview=true<CR>", "Themes")
+
+-- Format
+map(
+  { "n", "x" },
+  "<leader>fm",
+  function() require("conform").format { lsp_format = "fallback" } end,
+  "Format file"
+)
+
+-- Git
+map("n", "<leader>cm", "<cmd>Telescope git_commits<CR>", "Git commits")
+map("n", "<leader>gt", "<cmd>Telescope git_status<CR>", "Git status (Telescope)")
+map("n", "<leader>gb", function() Snacks.picker.git_branches() end, "Git branches")
+map("n", "<leader>gs", function() Snacks.picker.git_status() end, "Git status")
+map("n", "<leader>gS", function() Snacks.picker.git_stash() end, "Git stash")
+map("n", "<leader>gd", function() Snacks.picker.git_diff() end, "Git diff (hunks)")
+map("n", "<leader>gf", function() Snacks.picker.git_log_file() end, "Git log of the file")
+map({ "n", "x" }, "<leader>gB", function() Snacks.gitbrowse() end, "Open on GitHub")
+map("n", "<leader>gg", function() Snacks.lazygit() end, "Lazygit")
+map("n", "<leader>glt", "<cmd>GitBlameToggle<CR>", "Blame: toggle")
+map("n", "<leader>gle", "<cmd>GitBlameEnable<CR>", "Blame: enable")
+map("n", "<leader>gld", "<cmd>GitBlameDisable<CR>", "Blame: disable")
+map("n", "<leader>glc", "<cmd>GitBlameCopySHA<CR>", "Blame: copy SHA")
+map("n", "<leader>glu", "<cmd>GitBlameOpenCommitURL<CR>", "Blame: open commit URL")
+map("n", "<leader>glf", "<cmd>GitBlameOpenFileURL<CR>", "Blame: open file URL")
+map("n", "<leader>glF", "<cmd>GitBlameCopyFileURL<CR>", "Blame: copy file URL")
+map("n", "<leader>glU", "<cmd>GitBlameCopyCommitURL<CR>", "Blame: copy commit URL")
+
+-- Terminal
+map("t", "<C-x>", "<C-\\><C-n>", "Leave terminal mode")
+map("n", "<leader>h", function() terminal.new "horizontal" end, "New horizontal terminal")
+map("n", "<leader>v", function() terminal.new "vertical" end, "New vertical terminal")
+map(
+  { "n", "t" },
+  "<A-h>",
+  function() terminal.toggle "horizontal" end,
+  "Toggle horizontal terminal"
+)
+map(
+  { "n", "t" },
+  "<A-v>",
+  function() terminal.toggle "vertical" end,
+  "Toggle vertical terminal"
+)
+map(
+  { "n", "t" },
+  "<A-i>",
+  function() terminal.toggle "float" end,
+  "Toggle floating terminal"
+)
+map("n", "<leader>pt", terminal.pick, "Pick terminal")
+
+-- Dashboard and help
+map("n", "<leader>db", function() Snacks.dashboard.open() end, "Dashboard")
+map("n", "<leader>wK", "<cmd>WhichKey<CR>", "All keymaps")
+map(
+  "n",
+  "<leader>wk",
+  function() vim.cmd("WhichKey " .. vim.fn.input "WhichKey: ") end,
+  "Query keymap"
+)
+
+-- Markdown
+map("n", "<leader>md", function()
+  if vim.bo.filetype ~= "markdown" then
+    vim.notify("Not a markdown buffer", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd "RenderMarkdown buf_toggle"
+end, "Toggle Markdown view")
