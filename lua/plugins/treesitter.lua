@@ -2,6 +2,8 @@
 local parsers = {
   "bash",
   "css",
+  "dockerfile",
+  "gitcommit",
   "go",
   "gomod",
   "html",
@@ -14,6 +16,8 @@ local parsers = {
   "markdown_inline",
   "python",
   "query",
+  "scss",
+  "sql",
   "toml",
   "tsx",
   "typescript",

@@ -1,10 +1,10 @@
 local group = vim.api.nvim_create_augroup("UserConfig", {})
 
--- Remove trailing whitespace on save
+-- Remove trailing whitespace on save, except in markdown, where two spaces break the line
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = group,
   callback = function()
-    if vim.bo.binary or not vim.bo.modifiable then
+    if vim.bo.binary or not vim.bo.modifiable or vim.bo.filetype == "markdown" then
       return
     end
     local view = vim.fn.winsaveview()

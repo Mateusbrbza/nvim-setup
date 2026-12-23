@@ -18,6 +18,5 @@ return {
   settings = {
     typescript = language,
     javascript = language,
-    diagnostics = { ignoredCodes = { 2307 } }, -- Cannot find module
   },
 }

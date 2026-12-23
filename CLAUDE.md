@@ -84,8 +84,8 @@ Isso não carrega os plugins lazy, então teste também a funcionalidade alterad
   `nvim-treesitter.configs` são da branch antiga e não funcionam. Os parsers da lista em
   `lua/plugins/treesitter.lua` são compilados pelo `tree-sitter-cli` do Mason, por isso só
   são instalados depois das ferramentas dele.
-- Um autocmd remove espaços no fim das linhas ao salvar qualquer arquivo, inclusive
-  markdown.
+- Um autocmd remove espaços no fim das linhas ao salvar qualquer arquivo, menos markdown,
+  em que dois espaços no fim são uma quebra de linha.
 
 ## Git
 

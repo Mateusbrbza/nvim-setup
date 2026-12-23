@@ -81,6 +81,7 @@ O leader é o espaço. A lista completa abre com `<leader>ch`.
 | `<Tab>` / `<S-Tab>` / `<leader>x` | Próximo / anterior / fechar buffer |
 | `<leader>fm` | Formatar arquivo |
 | `gd` / `gr` / `<leader>ra` | Definição / referências / renomear |
+| `<leader>ca` | Ações de código: importar, corrigir |
 | `<leader>tt` / `<leader>tb` | Problemas do projeto / do buffer |
 | `<leader>gg` | Lazygit |
 | `]c` / `[c` | Próximo / anterior trecho alterado |

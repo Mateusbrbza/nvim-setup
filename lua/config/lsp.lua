@@ -43,6 +43,10 @@ local function keymaps(buf)
     "Workspace symbols"
   )
   map("<leader>ra", vim.lsp.buf.rename, "Rename")
+  vim.keymap.set({ "n", "x" }, "<leader>ca", function()
+    -- Some servers also send the actions that do not apply
+    vim.lsp.buf.code_action { filter = function(action) return not action.disabled end }
+  end, { buffer = buf, desc = "LSP: Code actions" })
   map("<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
   map("<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
   map(
