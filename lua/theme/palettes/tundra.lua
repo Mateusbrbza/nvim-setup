@@ -7,12 +7,14 @@ return {
   one_bg = "#1e2534",
   one_bg2 = "#282f3e",
   one_bg3 = "#323948",
+  statusline_nc = "#171e2d",
 
   -- Greys, dark to light
   grey = "#3e4554",
   grey_fg = "#4a5160",
   grey_fg2 = "#545b6a",
   light_grey = "#5f6675",
+  muted = "#6d7483",
   silver = "#9CA3AF",
   fg = "#F3F4F6",
   white = "#FFFFFF",

@@ -1,1 +1,1 @@
-require("theme").load()
+require("theme").load "tundra"

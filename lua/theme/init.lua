@@ -1,4 +1,8 @@
-local M = {}
+-- Colorschemes built from a palette. Each file in theme/palettes needs a matching one in
+-- colors/, which calls load()
+local M = {
+  colors = require "theme.palettes.tundra", -- Palette in use
+}
 
 -- Mix two hex colors. amount is how much of the second one goes in, from 0 to 1
 M.mix = function(first, second, amount)
@@ -12,7 +16,7 @@ M.mix = function(first, second, amount)
 end
 
 M.highlights = function()
-  local c = require "theme.palette"
+  local c = M.colors
   local mix = M.mix
   local function tint(color, amount) return mix(color, c.black, amount or 0.9) end
 
@@ -59,7 +63,7 @@ M.highlights = function()
     ErrorMsg = { fg = c.lavender, bg = c.black },
     Error = { fg = c.black, bg = c.lavender },
     StatusLine = { bg = c.darker_black },
-    StatusLineNC = { bg = "#171e2d" },
+    StatusLineNC = { bg = c.statusline_nc },
     TabLine = { bg = c.black2 },
     TabLineFill = { bg = c.black2 },
     Added = { fg = c.green },
@@ -289,16 +293,37 @@ M.highlights = function()
     end
   end
 
+  if c.overrides then
+    groups = vim.tbl_extend("force", groups, c.overrides(c))
+  end
+
   return groups
 end
 
-M.load = function()
+M.load = function(name)
+  M.colors = require("theme.palettes." .. name)
+
   vim.cmd "highlight clear"
   vim.o.background = "dark"
-  vim.g.colors_name = "tundra"
+  vim.g.colors_name = name
   for name, value in pairs(M.highlights()) do
     vim.api.nvim_set_hl(0, name, value)
   end
+end
+
+-- Pick one of the themes in colors/, with live preview
+M.pick = function()
+  local config = vim.fn.stdpath "config"
+  local items = {}
+  for file in vim.fs.dir(config .. "/colors") do
+    local name = vim.fn.fnamemodify(file, ":r")
+    table.insert(items, {
+      text = name,
+      file = ("%s/lua/theme/palettes/%s.lua"):format(config, name),
+    })
+  end
+
+  Snacks.picker.colorschemes { title = "Themes", finder = function() return items end }
 end
 
 return M

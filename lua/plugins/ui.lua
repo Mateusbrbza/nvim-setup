@@ -10,6 +10,18 @@ local function lsp_name()
   return icons.gears .. "  LSP ~ " .. table.concat(names, ", ")
 end
 
+-- Colors come from the palette, so set the plugin up again when the colorscheme changes
+local function themed(module, options)
+  return function()
+    local function setup() require(module).setup(options()) end
+    setup()
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("Themed_" .. module, {}),
+      callback = setup,
+    })
+  end
+end
+
 local function cwd() return vim.fs.basename(vim.uv.cwd() or "") end
 
 return {
@@ -28,13 +40,13 @@ return {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = function()
-      local c = require "theme.palette"
+    config = themed("lualine", function()
+      local c = require("theme").colors
       local function wide() return vim.o.columns > 100 end
 
       return {
         options = {
-          theme = require "theme.lualine",
+          theme = require "theme.lualine"(),
           globalstatus = true,
           component_separators = "",
           section_separators = "",
@@ -57,7 +69,7 @@ return {
             },
           },
           lualine_c = {
-            { "branch", icon = icons.branch, color = { fg = "#6d7483", gui = "bold" } },
+            { "branch", icon = icons.branch, color = { fg = c.muted, gui = "bold" } },
             {
               "diff",
               symbols = {
@@ -94,18 +106,19 @@ return {
           },
         },
       }
-    end,
+    end),
   },
 
   {
     "akinsho/bufferline.nvim",
     event = "VeryLazy",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = function()
+    config = themed("bufferline", function()
       return {
-        highlights = require "theme.bufferline",
+        highlights = require "theme.bufferline"(),
         options = {
           always_show_bufferline = false,
+          themable = false, -- Otherwise the old colors stay after switching themes
           separator_style = { "", "" },
           indicator = { style = "none" },
           tab_size = 21,
@@ -121,7 +134,7 @@ return {
           },
         },
       }
-    end,
+    end),
   },
 
   {

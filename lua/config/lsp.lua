@@ -1,7 +1,17 @@
 local M = {}
 
 -- Enabled servers. Add settings for each one in after/lsp/<server>.lua
-local servers = { "ts_ls", "eslint", "tailwindcss", "html", "gopls", "lua_ls" }
+local servers = {
+  "eslint",
+  "gopls",
+  "html",
+  "lua_ls",
+  "pyright",
+  "ruff",
+  "tailwindcss",
+  "ts_ls",
+  "yamlls",
+}
 
 local function keymaps(buf)
   local map = function(lhs, rhs, desc, opts)

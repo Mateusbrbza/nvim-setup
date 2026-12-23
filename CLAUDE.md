@@ -9,7 +9,7 @@ que era a base anterior, mas nada dele é usado aqui.
 ```
 init.lua                # Leader (espaço) e carregamento dos módulos
 lazy-lock.json          # Versões travadas dos plugins
-colors/tundra.lua       # Carrega o tema próprio
+colors/                 # Um arquivo por tema: tundra (padrão) e catppuccin-mocha
 after/lsp/              # Ajustes de cada servidor LSP, um arquivo por servidor
 lua/
 ├── config/
@@ -42,7 +42,9 @@ nvchad-backup/          # Config antiga, baseada no NvChad, só para referência
 - **Linguagem (LSP):** adicione o servidor à lista `servers` em `lua/config/lsp.lua` e o
   pacote do Mason em `lua/plugins/lsp.lua`. Ajustes vão em `after/lsp/<servidor>.lua`.
 - **Formatador:** `lua/plugins/format.lua`, e o pacote do Mason em `lua/plugins/lsp.lua`.
-- **Cores:** use `lua/theme/palette.lua` em vez de valores hexadecimais soltos.
+- **Cores:** use `require("theme").colors` em vez de valores hexadecimais soltos.
+- **Tema novo:** crie a paleta em `lua/theme/palettes/<nome>.lua`, com as mesmas chaves da
+  `tundra.lua`, e o `colors/<nome>.lua` que a carrega.
 - **Ícones:** `lua/util/icons.lua`, escritos como código (`\u{f002}`).
 
 ## Como trabalhar aqui
@@ -81,7 +83,8 @@ Isso não carrega os plugins lazy, então teste também a funcionalidade alterad
 - O padrão do lazy.nvim aqui é `lazy = true`: sem `event`, `ft`, `cmd`, `keys` ou
   `lazy = false`, o plugin não carrega sozinho.
 - O nvim-treesitter usa a branch `master`, com a API `nvim-treesitter.configs`. Exemplos da
-  branch `main` não funcionam.
+  branch `main` não funcionam. Por causa dela, a config exige o Neovim 0.11: na 0.12+ abrir
+  markdown dá erro. A `main` exige a 0.12+, então as duas trocas precisam ser juntas.
 - Um autocmd remove espaços no fim das linhas ao salvar qualquer arquivo, inclusive
   markdown.
 

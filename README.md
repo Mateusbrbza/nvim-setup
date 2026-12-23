@@ -7,7 +7,7 @@ O visual e os atalhos seguem os do NvChad, que era a base anterior. Ele não é 
 ## 📁 Estrutura
 ```
 init.lua                # Leader e carregamento dos módulos
-colors/tundra.lua       # Tema
+colors/                 # Temas: tundra e catppuccin-mocha
 after/lsp/              # Ajustes de cada servidor LSP
 lua/
 ├── config/             # Opções, atalhos, autocmds, lazy.nvim e LSP
@@ -17,10 +17,55 @@ lua/
 nvchad-backup/          # Config antiga, baseada no NvChad
 ```
 
-## 📦 Instalação
-Pré-requisitos: Neovim 0.11.3+, Git, um compilador C, Node.js, Go, ripgrep, lazygit e uma Nerd Font.
+## 📦 Instalar em outra máquina
 
-Clone em `~/.config/nvim` e abra o `nvim`. Plugins, servidores LSP e formatadores são instalados na primeira vez.
+### 1. Pré-requisitos
+| Item | Para quê |
+|---|---|
+| **Neovim 0.11.x** (0.11.3 ou mais novo) | Na 0.12+ o markdown quebra, porque o nvim-treesitter usa a branch antiga `master` |
+| Git, curl, tar, unzip e um compilador C | Baixar plugins e compilar os parsers do Treesitter |
+| Node.js | Servidores de TypeScript, ESLint, HTML, Tailwind, YAML e Python (pyright), e o prettier |
+| Python 3 com `venv` | Instalar o ruff |
+| Go | gopls e os formatadores de Go |
+| ripgrep | Busca de texto (`<leader>fw`) |
+| lazygit | `<leader>gg` |
+| Uma [Nerd Font](https://www.nerdfonts.com) no terminal | Ícones. Uso a JetBrainsMono Nerd Font |
+
+O Homebrew e outros gerenciadores já entregam uma versão mais nova do Neovim. Para fixar a 0.11, use o [bob](https://github.com/MordechaiHadad/bob):
+```sh
+bob install 0.11.4 && bob use 0.11.4
+```
+e coloque `~/.local/share/bob/nvim-bin` no início do `PATH`.
+
+**macOS**
+```sh
+xcode-select --install
+brew install bob git node python go ripgrep lazygit
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+**Linux:** instale os mesmos itens pelo gerenciador da distribuição. No Debian e no Ubuntu, inclua `build-essential` e `python3-venv`. Para copiar e colar com o sistema, instale também `wl-clipboard` (Wayland) ou `xclip` (X11).
+
+### 2. Clonar
+Se já existir uma config, guarde-a antes, junto com os dados:
+```sh
+mv ~/.config/nvim ~/.config/nvim.bak
+mv ~/.local/share/nvim ~/.local/share/nvim.bak
+```
+```sh
+git clone git@github.com:Mateusbrbza/nvim-config.git ~/.config/nvim
+```
+
+### 3. Primeira abertura
+Abra o `nvim` e espere: plugins, parsers, servidores LSP e formatadores são instalados sozinhos. Quando as notificações pararem, feche e abra de novo. Para conferir, use `:checkhealth`, `:Lazy` e `:Mason`.
+
+### 4. Fora deste repositório
+- **Terminal:** os atalhos com Alt (`<A-h>`, `<A-v>`, `<A-i>`) no macOS precisam que o terminal envie Option como Alt. No Alacritty: `option_as_alt = "Both"`.
+- **tmux:** `<C-h/j/k/l>` só navega entre painéis com o plugin `christoomey/vim-tmux-navigator` também no `~/.tmux.conf`.
+- **Python:** o pyright usa sozinho o ambiente em `.venv` ou `venv` na raiz do projeto.
+
+## 🎨 Temas
+`tundra` (padrão) e `catppuccin-mocha`. `<leader>th` troca só na sessão atual. Para mudar o padrão, edite a última linha do `init.lua`.
 
 ## 🧩 Plugins
 - **Interface:** snacks.nvim (dashboard, terminais, pickers, notificações), lualine.nvim, bufferline.nvim, which-key.nvim, nvim-web-devicons, nvim-highlight-colors

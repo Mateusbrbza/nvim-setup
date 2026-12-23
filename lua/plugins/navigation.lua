@@ -12,7 +12,7 @@ return {
       sync_root_with_cwd = true,
       update_focused_file = { enable = true },
       filters = { git_ignored = false },
-      view = { width = 50, preserve_window_proportions = true },
+      view = { width = 30, preserve_window_proportions = true },
       renderer = {
         root_folder_label = false,
         highlight_git = "name",

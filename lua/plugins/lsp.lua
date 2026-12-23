@@ -25,8 +25,11 @@ return {
         "gopls",
         "html-lsp",
         "lua-language-server",
+        "pyright",
+        "ruff", -- Also the Python formatter
         "tailwindcss-language-server",
         "typescript-language-server",
+        "yaml-language-server",
 
         -- Formatters
         "gofumpt",

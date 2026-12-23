@@ -58,7 +58,7 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", "Help pages")
 map("n", "<leader>fp", "<cmd>Telescope file_browser<CR>", "File browser")
 map("n", "<leader>ma", "<cmd>Telescope marks<CR>", "Marks")
 map("n", "<leader>ch", "<cmd>Telescope keymaps<CR>", "Keymaps")
-map("n", "<leader>th", "<cmd>Telescope colorscheme enable_preview=true<CR>", "Themes")
+map("n", "<leader>th", function() require("theme").pick() end, "Themes")
 
 -- Format
 map(
