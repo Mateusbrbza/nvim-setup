@@ -18,14 +18,17 @@ return {
     "vue",
     "svelte",
   },
-  root_dir = function(fname)
-    local lspconfig = require("lspconfig")
-    return lspconfig.util.root_pattern(
+  -- Only start in projects that have a Tailwind config file
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, {
       "tailwind.config.js",
       "tailwind.config.cjs",
       "tailwind.config.mjs",
-      "tailwind.config.ts"
-    )(fname)
+      "tailwind.config.ts",
+    })
+    if root then
+      on_dir(root)
+    end
   end,
   settings = {
     tailwindCSS = {

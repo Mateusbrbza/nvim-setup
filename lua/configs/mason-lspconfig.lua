@@ -31,4 +31,6 @@ end
 require("mason-lspconfig").setup({
     ensure_installed = all_servers,
     automatic_installation = false,
+    -- golangci-lint diagnostics come from none-ls (configs/null-ls.lua)
+    automatic_enable = { exclude = { "golangci_lint_ls" } },
 })

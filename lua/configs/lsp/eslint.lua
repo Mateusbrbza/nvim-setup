@@ -18,19 +18,4 @@ return {
       mode = "auto",
     },
   },
-  root_dir = function(fname)
-    local lspconfig = require("lspconfig")
-    return lspconfig.util.root_pattern(
-      ".eslintrc",
-      ".eslintrc.js",
-      ".eslintrc.cjs",
-      ".eslintrc.yaml",
-      ".eslintrc.yml",
-      ".eslintrc.json",
-      "eslint.config.js",
-      "eslint.config.mjs",
-      "eslint.config.cjs",
-      "package.json"
-    )(fname) or lspconfig.util.find_git_ancestor(fname)
-  end,
 }
