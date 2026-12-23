@@ -21,9 +21,11 @@ return {
     opts = {
       ensure_installed = {
         -- Language servers
+        "css-lsp",
         "eslint-lsp",
         "gopls",
         "html-lsp",
+        "json-lsp",
         "lua-language-server",
         "pyright",
         "ruff", -- Also the Python formatter

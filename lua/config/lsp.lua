@@ -2,9 +2,11 @@ local M = {}
 
 -- Enabled servers. Add settings for each one in after/lsp/<server>.lua
 local servers = {
+  "cssls",
   "eslint",
   "gopls",
   "html",
+  "jsonls",
   "lua_ls",
   "pyright",
   "ruff",
