@@ -26,7 +26,8 @@ lua/
 │   ├── lspconfig.lua       # 🧠 Configuração principal do LSP
 │   ├── conform.lua         # 🎨 Configuração do formatter
 │   ├── lint.lua            # 🔍 Configuração do linter
-│   ├── null-ls.lua         # 🔄 Configuração do null-ls
+│   ├── null-ls.lua         # 🔄 Diagnósticos do none-ls
+│   ├── render-markdown.lua # 📖 Configuração da leitura de markdown
 │   └── ...
 ├── mappings/               # ⌨️ Mappings organizados por categoria
 │   ├── basic.lua           # 🏠 Mappings básicos
@@ -40,6 +41,7 @@ lua/
     ├── init.lua            # 📋 Importa todos os plugins
     ├── ai.lua              # 🤖 Plugins de IA
     ├── development.lua     # 💻 Plugins de desenvolvimento
+    ├── markdown.lua        # 📖 Leitura de markdown
     ├── treesitter.lua      # 🌳 Plugins de syntax highlighting
     └── utilities.lua       # 🛠️ Plugins utilitários
 ```
@@ -70,7 +72,7 @@ lua/
 
 ### 🎨 **UI e Experiência**
 - **NvChad UI** - Interface moderna
-- **Smear Cursor** - Cursor animado
+- **Render Markdown** - Leitura de markdown no próprio buffer (`<leader>md`)
 - **Telescope** - Busca e navegação
 - **Dashboard** - Tela inicial personalizada
 
@@ -124,20 +126,24 @@ return {
 
 ### 🤖 **AI & Autocomplete**
 - **github/copilot.vim** - GitHub Copilot
-- **smear-cursor.nvim** - Cursor animado
 
 ### 💻 **Development**
 - **neovim/nvim-lspconfig** - LSP
 - **williamboman/mason.nvim** - Gerenciador de LSPs
 - **stevearc/conform.nvim** - Formatação
 - **mfussenegger/nvim-lint** - Linting
-- **nvimtools/none-ls.nvim** - Formatação adicional
+- **nvimtools/none-ls.nvim** - Diagnósticos do golangci-lint
+- **f-person/git-blame.nvim** - Autor e data de cada linha
+
+### 📖 **Markdown**
+- **MeanderingProgrammer/render-markdown.nvim** - Leitura de markdown no terminal
 
 ### 🌳 **Syntax & Treesitter**
 - **nvim-treesitter/nvim-treesitter** - Syntax highlighting
 - **windwp/nvim-ts-autotag** - Auto-tags
 
 ### 🛠️ **Utilities**
+- **nvim-telescope/telescope-file-browser.nvim** - Navegador de arquivos (`<leader>fp`)
 - **christoomey/vim-tmux-navigator** - Navegação tmux
 - **folke/snacks.nvim** - Utilitários diversos
 - **nvim-lua/plenary.nvim** - Funções auxiliares
