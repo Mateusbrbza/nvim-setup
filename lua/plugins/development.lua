@@ -35,7 +35,7 @@ return {
   {
     "stevearc/conform.nvim",
     event = "BufWritePre",
-    config = function()
+    opts = function()
       return require "configs.conform"
     end,
   },
@@ -77,7 +77,7 @@ return {
   {
     "f-person/git-blame.nvim",
     event = "VeryLazy",
-    config = function()
+    opts = function()
       return require "configs.git-blame"
     end,
   },

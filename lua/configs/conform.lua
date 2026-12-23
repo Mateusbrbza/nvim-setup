@@ -3,6 +3,7 @@ local options = {
     lua = { "stylua" },
     css = { "prettier" },
     scss = { "prettier" },
+    less = { "prettier" },
     html = { "prettier" },
     javascript = { "prettier" },
     javascriptreact = { "prettier" },
@@ -11,13 +12,18 @@ local options = {
     json = { "prettier" },
     jsonc = { "prettier" },
     markdown = { "prettier" },
+    ["markdown.mdx"] = { "prettier" },
     yaml = { "prettier" },
+    json5 = { "prettier" },
+    graphql = { "prettier" },
+    handlebars = { "prettier" },
+    vue = { "prettier" },
     go = { "gofumpt", "goimports-reviser", "golines" },
   },
 
   format_on_save = {
-    timeout_ms = 500,
-    lsp_fallback = true,
+    timeout_ms = 1000,
+    lsp_format = "fallback",
   },
 }
 
