@@ -2,7 +2,7 @@
 
 Config pessoal do Neovim, escrita do zero com [lazy.nvim](https://github.com/folke/lazy.nvim). Frequentemente adiciono e removo plugins para ver se me adapto, então cada funcionalidade fica isolada em seu próprio módulo.
 
-O visual e os atalhos seguem os do NvChad, que era a base anterior. Ele não é mais usado, e a config antiga está em `nvchad-backup/`.
+O visual e os atalhos seguem os do NvChad, que era a base anterior. Ele não é mais usado, e a config antiga ficou só no histórico do git (commit `fa074a7`, tag `nvchad`).
 
 ## 📁 Estrutura
 ```
@@ -14,7 +14,6 @@ lua/
 ├── plugins/            # Plugins por categoria
 ├── theme/              # Paleta e cores
 └── util/               # Ícones, terminais, blame e modo leitura do markdown
-nvchad-backup/          # Config antiga, baseada no NvChad
 ```
 
 ## 📦 Instalar em outra máquina
@@ -88,9 +87,3 @@ O leader é o espaço. A lista completa abre com `<leader>ch`.
 | `<leader>ghs` / `<leader>ghr` / `<leader>ghp` | Adicionar ao commit / descartar / ver trecho |
 | `<A-h>` / `<A-v>` / `<A-i>` | Terminal horizontal / vertical / flutuante |
 | `<leader>md` | Ler markdown |
-
-## 🗄️ Config antiga
-```sh
-NVIM_APPNAME=nvim/nvchad-backup nvim
-```
-Ela foi feita para o Neovim 0.11, então pode dar erro em versões mais novas.

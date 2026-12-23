@@ -21,14 +21,12 @@ lua/
 ├── plugins/            # Specs por categoria, importadas automaticamente
 ├── theme/              # Paleta e cores do editor, da statusline e das abas
 └── util/               # Ícones, terminais, blame e modo leitura do markdown
-nvchad-backup/          # Config antiga, baseada no NvChad, só para referência
 ```
 
-## Backup do NvChad
+## Config antiga (NvChad)
 
-- `nvchad-backup/` é só referência: não altere nem apague nada nela, a menos que eu peça.
-- Ela ainda abre com `NVIM_APPNAME=nvim/nvchad-backup nvim`. A tag `nvchad` marca o último
-  commit em que era a config principal.
+- Ficou só no histórico do git, no commit `fa074a7` (tag `nvchad`). Para consultar um arquivo:
+  `git show fa074a7:lua/mappings.lua`.
 - Não use plugins do NvChad (`NvChad/*`, `nvchad/ui`, `base46`) na config atual.
 
 ## Onde mexer
