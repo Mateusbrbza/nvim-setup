@@ -40,6 +40,8 @@ return {
         "typescript-language-server",
         "yaml-language-server",
 
+        "tree-sitter-cli", -- Compiles the Treesitter parsers
+
         -- Formatters
         "gofumpt",
         "goimports-reviser",

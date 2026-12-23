@@ -1,37 +1,50 @@
 -- Syntax tree: highlighting, folds and auto closing tags
+local parsers = {
+  "bash",
+  "css",
+  "go",
+  "gomod",
+  "html",
+  "ini",
+  "javascript",
+  "json",
+  "lua",
+  "luadoc",
+  "markdown",
+  "markdown_inline",
+  "python",
+  "query",
+  "toml",
+  "tsx",
+  "typescript",
+  "vim",
+  "vimdoc",
+  "yaml",
+}
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master", -- "main" is a rewrite with another API
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSInstall", "TSUpdate" },
+    branch = "main",
+    lazy = false, -- It does not support lazy loading
     build = ":TSUpdate",
-    main = "nvim-treesitter.configs",
-    opts = {
-      highlight = { enable = true },
-      ensure_installed = {
-        "bash",
-        "css",
-        "go",
-        "gomod",
-        "html",
-        "ini",
-        "javascript",
-        "json",
-        "lua",
-        "luadoc",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "query",
-        "toml",
-        "tsx",
-        "typescript",
-        "vim",
-        "vimdoc",
-        "yaml",
-      },
-    },
+    config = function()
+      local group = vim.api.nvim_create_augroup("UserTreesitter", {})
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = group,
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf) -- Fails when there is no parser
+        end,
+      })
+
+      -- Install the missing parsers. It needs the tree-sitter command, which comes from Mason
+      vim.api.nvim_create_autocmd("User", {
+        group = group,
+        pattern = "MasonToolsUpdateCompleted",
+        callback = function() require("nvim-treesitter").install(parsers) end,
+      })
+    end,
   },
 
   {

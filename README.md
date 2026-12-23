@@ -13,7 +13,7 @@ lua/
 ├── config/             # Opções, atalhos, autocmds, lazy.nvim e LSP
 ├── plugins/            # Plugins por categoria
 ├── theme/              # Paleta e cores
-└── util/               # Ícones, terminais e modo leitura do markdown
+└── util/               # Ícones, terminais, blame e modo leitura do markdown
 nvchad-backup/          # Config antiga, baseada no NvChad
 ```
 
@@ -22,7 +22,7 @@ nvchad-backup/          # Config antiga, baseada no NvChad
 ### 1. Pré-requisitos
 | Item | Para quê |
 |---|---|
-| **Neovim 0.11.x** (0.11.3 ou mais novo) | Na 0.12+ o markdown quebra, porque o nvim-treesitter usa a branch antiga `master` |
+| **Neovim 0.12 ou mais novo** (uso a 0.13) | O nvim-treesitter não funciona em versões anteriores |
 | Git, curl, tar, unzip e um compilador C | Baixar plugins e compilar os parsers do Treesitter |
 | Node.js | Servidores de TypeScript, ESLint, HTML, Tailwind, YAML e Python (pyright), e o prettier |
 | Python 3 com `venv` | Instalar o ruff |
@@ -31,20 +31,14 @@ nvchad-backup/          # Config antiga, baseada no NvChad
 | lazygit | `<leader>gg` |
 | Uma [Nerd Font](https://www.nerdfonts.com) no terminal | Ícones. Uso a JetBrainsMono Nerd Font |
 
-O Homebrew e outros gerenciadores já entregam uma versão mais nova do Neovim. Para fixar a 0.11, use o [bob](https://github.com/MordechaiHadad/bob):
-```sh
-bob install 0.11.4 && bob use 0.11.4
-```
-e coloque `~/.local/share/bob/nvim-bin` no início do `PATH`.
-
 **macOS**
 ```sh
 xcode-select --install
-brew install bob git node python go ripgrep lazygit
+brew install neovim git node python go ripgrep lazygit
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
-**Linux:** instale os mesmos itens pelo gerenciador da distribuição. No Debian e no Ubuntu, inclua `build-essential` e `python3-venv`. Para copiar e colar com o sistema, instale também `wl-clipboard` (Wayland) ou `xclip` (X11).
+**Linux:** instale os mesmos itens pelo gerenciador da distribuição. No Debian e no Ubuntu, inclua `build-essential` e `python3-venv`. Se o Neovim do gerenciador for antigo, baixe o da [página oficial](https://github.com/neovim/neovim/releases). Para copiar e colar com o sistema, instale também `wl-clipboard` (Wayland) ou `xclip` (X11).
 
 ### 2. Clonar
 Se já existir uma config, guarde-a antes, junto com os dados:
@@ -99,3 +93,4 @@ O leader é o espaço. A lista completa abre com `<leader>ch`.
 ```sh
 NVIM_APPNAME=nvim/nvchad-backup nvim
 ```
+Ela foi feita para o Neovim 0.11, então pode dar erro em versões mais novas.

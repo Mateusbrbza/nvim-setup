@@ -20,7 +20,7 @@ lua/
 │   └── lsp.lua         # Servidores ativos, atalhos de LSP e diagnósticos
 ├── plugins/            # Specs por categoria, importadas automaticamente
 ├── theme/              # Paleta e cores do editor, da statusline e das abas
-└── util/               # Ícones, terminais e modo leitura do markdown
+└── util/               # Ícones, terminais, blame e modo leitura do markdown
 nvchad-backup/          # Config antiga, baseada no NvChad, só para referência
 ```
 
@@ -82,9 +82,10 @@ Isso não carrega os plugins lazy, então teste também a funcionalidade alterad
   Prefira `opts`.
 - O padrão do lazy.nvim aqui é `lazy = true`: sem `event`, `ft`, `cmd`, `keys` ou
   `lazy = false`, o plugin não carrega sozinho.
-- O nvim-treesitter usa a branch `master`, com a API `nvim-treesitter.configs`. Exemplos da
-  branch `main` não funcionam. Por causa dela, a config exige o Neovim 0.11: na 0.12+ abrir
-  markdown dá erro. A `main` exige a 0.12+, então as duas trocas precisam ser juntas.
+- O nvim-treesitter usa a branch `main`, que exige o Neovim 0.12+. Exemplos com
+  `nvim-treesitter.configs` são da branch antiga e não funcionam. Os parsers da lista em
+  `lua/plugins/treesitter.lua` são compilados pelo `tree-sitter-cli` do Mason, por isso só
+  são instalados depois das ferramentas dele.
 - Um autocmd remove espaços no fim das linhas ao salvar qualquer arquivo, inclusive
   markdown.
 
