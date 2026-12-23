@@ -12,3 +12,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     vim.fn.winrestview(view)
   end,
 })
+
+-- "nvim <directory>" opens the dashboard inside it, instead of the Neovim directory viewer.
+-- This runs before plugins load, so the dashboard starts as if there were no arguments
+if vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+  vim.api.nvim_set_current_dir(vim.fn.argv(0))
+  vim.cmd "%argdelete"
+  vim.api.nvim_buf_set_name(0, "")
+end
